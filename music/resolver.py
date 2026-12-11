@@ -15,8 +15,7 @@ class Resolver:
             'logtostderr': False,
             'quiet': True,
             'no_warnings': True,
-            'default_search': 'auto',
-            'extractor_args': {'youtube': {'player_client': ['android', 'web']}}
+            'default_search': 'auto'
         }
         self.ytdl = yt_dlp.YoutubeDL(self.ytdl_format_options)
         self.ytmusic = YTMusic()
@@ -129,7 +128,8 @@ class Resolver:
                 for track_data in watch_playlist['tracks']:
                     if track_data['videoId'] not in history_ids and track_data['videoId'] != video_id:
                         title = track_data.get('title', 'Unknown')
-                        artist = ", ".join([a['name'] for a in track_data.get('artists', [])])
+                        artists = track_data.get('artists') or []
+                        artist = ", ".join([a.get('name', '') for a in artists if isinstance(a, dict) and a.get('name')])
                         thumbnails = track_data.get('thumbnails', [])
                         thumb = thumbnails[-1]['url'] if thumbnails else ''
                         duration_str = track_data.get('length', '0:00')

@@ -86,10 +86,11 @@ class MusicCog(commands.Cog):
             choices = []
             for r in results:
                 title = r.get('title', 'Unknown')
-                artist = ", ".join([a['name'] for a in r.get('artists', [])])
+                artists = r.get('artists') or []
+                artist = ", ".join([a.get('name', '') for a in artists if isinstance(a, dict) and a.get('name')])
                 video_id = r.get('videoId')
                 if video_id:
-                    display = f"{title} - {artist}"
+                    display = f"{title} - {artist}" if artist else title
                     if len(display) > 100:
                         display = display[:97] + "..."
                     url = f"https://music.youtube.com/watch?v={video_id}"

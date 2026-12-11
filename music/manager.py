@@ -530,14 +530,17 @@ class GuildMusicManager:
                     for t in watch_playlist['tracks']:
                         if t['videoId'] != self.current_track.video_id:
                             from music.track import Track
+                            artists = t.get('artists') or []
+                            artist = ", ".join([a.get('name', '') for a in artists if isinstance(a, dict) and a.get('name')]) or 'Unknown'
+                            thumbs = t.get('thumbnails') or [{'url': ''}]
                             track = Track(
                                 title=t.get('title', 'Unknown'),
                                 url=f"https://music.youtube.com/watch?v={t['videoId']}",
                                 source_url="",
                                 duration=0,
                                 requester=self.bot.user.id,
-                                thumbnail=t.get('thumbnails', [{'url': ''}])[0]['url'],
-                                artist=t.get('artists', [{'name': 'Unknown'}])[0]['name'],
+                                thumbnail=thumbs[0].get('url', ''),
+                                artist=artist,
                                 video_id=t['videoId']
                             )
                             tracks.append(track)
